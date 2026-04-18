@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>2ª Geração Modernista</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    color: #eee;
+    min-height: 100vh;
+
+    /* FUNDO PRETO/BRANCO */
+    background: linear-gradient(135deg, #0f0f0f, #2a2a2a);
+    background-attachment: fixed;
+}
+
+/* DETALHES SUAVES */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+}
+
+body::before {
+    background: #ffffff20;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #ffffff10;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* HEADER */
+header {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    text-align: center;
+}
+
+/* SECTIONS */
+section {
+    display: none;
+    padding: 20px;
+    animation: fade 0.4s;
+}
+
+@keyframes fade {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+#menu { display: block; }
+
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* BOTÕES */
+button {
+    display: block;
+    width: 90%;
+    max-width: 400px;
+    margin: 15px auto;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    background: #ffffff10;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffffff20;
+}
+
+/* CARDS */
+.card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* INPUT */
+input {
+    background: #ffffff10;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* POETAS */
+.poeta {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.poeta img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* QUIZ */
+.certo { background: #22c55e !important; }
+.errado { background: #ef4444 !important; }
+
+#timer {
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+/* LOADING */
+#loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    background: black;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<section id="loading">
+<h1>📚 Carregando...</h1>
+<p>Trabalho feito por Kauã Marques</p>
+</section>
+
+<header>
+<h1>2ª Geração Modernista</h1>
+<p>Explore o conteúdo e teste seus conhecimentos</p>
+</header>
+
+<section id="menu">
+<div class="container">
+
+<div class="card">
+<p>
+A segunda geração modernista (1930–1945) trouxe uma literatura mais profunda,
+com crítica social, reflexão existencial e linguagem acessível.
+</p>
+</div>
+
+<div class="card">
+<input id="nome" placeholder="Digite seu nome" style="width:100%;">
+</div>
+
+<button onclick="entrar()">🚀 Entrar</button>
+
+</div>
+</section>
+
+<section id="principal">
+<div class="container">
+
+<div class="card">
+<h2>Bem-vindo, <span id="nomeUser"></span></h2>
+</div>
+
+<button onclick="mostrar('teoria')">📖 Ler tudo sobre</button>
+<button onclick="iniciarQuiz()">🧠 Fazer quiz</button>
+
+</div>
+</section>
+
+<section id="teoria">
+<div class="container">
+
+<div class="card">
+<h2>📜 Contexto Histórico</h2>
+<p>A segunda geração modernista brasileira aconteceu entre 1930 e 1945...</p>
+<p>Getúlio Vargas trouxe mudanças econômicas e sociais importantes.</p>
+<p>O mundo vivia crises como a Grande Depressão e a Segunda Guerra Mundial.</p>
+</div>
+
+<div class="card">
+<h2>✨ Características</h2>
+<p><b>Crítica social:</b> desigualdade.</p>
+<p><b>Reflexão existencial:</b> sentido da vida.</p>
+<p><b>Linguagem simples:</b> acessível.</p>
+<p><b>Regionalismo:</b> Brasil real.</p>
+</div>
+
+<div class="card">
+<h2>👤 Poetas</h2>
+
+<div class="poeta">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Carlos_Drummond_de_Andrade%2C_1970.jpg/300px-Carlos_Drummond_de_Andrade%2C_1970.jpg">
+<p><b>Drummond:</b> reflexão sobre a vida.</p>
+</div>
+
+<div class="poeta">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Cecilia_Meireles.jpg/300px-Cecilia_Meireles.jpg">
+<p><b>Cecília:</b> poesia sensível.</p>
+</div>
+
+<div class="poeta">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Murilo_Mendes.jpg/300px-Murilo_Mendes.jpg">
+<p><b>Murilo:</b> surrealismo.</p>
+</div>
+
+<div class="poeta">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Jorge_de_Lima.jpg/300px-Jorge_de_Lima.jpg">
+<p><b>Jorge:</b> temas sociais.</p>
+</div>
+
+</div>
+
+<button onclick="mostrar('principal')">⬅ Voltar</button>
+
+</div>
+</section>
+
+<section id="quiz">
+<div class="container">
+
+<h2 id="pergunta"></h2>
+<p id="timer"></p>
+<div id="respostas"></div>
+<p id="explicacao"></p>
+<p id="pontos"></p>
+
+</div>
+</section>
+
+<section id="final">
+<div class="container">
+
+<div class="card">
+<h1>🎉 Parabéns <span id="finalNome"></span></h1>
+<h2 id="pontuacaoFinal"></h2>
+<button onclick="reiniciar()">🔄 Jogar novamente</button>
+<button onclick="mostrar('principal')">🏠 Menu</button>
+</div>
+
+</div>
+</section>
+
+<script>
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("menu").style.display="block";
+},2000);
+
+let nome="";
+function entrar(){
+nome=document.getElementById("nome").value;
+document.getElementById("nomeUser").innerText=nome;
+mostrar("principal");
+}
+
+function mostrar(id){
+document.querySelectorAll("section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+/* QUIZ */
+let perguntas=[
+{pergunta:"Quem escreveu 'No meio do caminho'?",respostas:["Cecília","Drummond","Jorge"],correta:1,exp:"Drummond escreveu."},
+{pergunta:"Período?",respostas:["1930-1945","1900","2000"],correta:0,exp:"1930-1945."}
+];
+
+let atual=0,pontos=0,tempo,intervalo;
+
+function iniciarQuiz(){
+atual=0;pontos=0;
+mostrar("quiz");
+mostrarPergunta();
+}
+
+function mostrarPergunta(){
+let p=perguntas[atual];
+document.getElementById("pergunta").innerText=p.pergunta;
+
+tempo=10;
+intervalo=setInterval(()=>{
+tempo--;
+document.getElementById("timer").innerText="Tempo: "+tempo;
+if(tempo==0){clearInterval(intervalo);proxima();}
+},1000);
+
+let html="";
+p.respostas.forEach((r,i)=>{
+html+=<button onclick="responder(${i},this)">${r}</button>;
+});
+document.getElementById("respostas").innerHTML=html;
+}
+
+function responder(i,btn){
+clearInterval(intervalo);
+let p=perguntas[atual];
+
+if(i===p.correta){
+pontos++;
+btn.classList.add("certo");
+document.getElementById("explicacao").innerText="✔ "+p.exp;
+}else{
+btn.classList.add("errado");
+document.getElementById("explicacao").innerText="❌ "+p.exp;
+}
+
+document.getElementById("pontos").innerText="Pontos: "+pontos;
+
+setTimeout(proxima,1500);
+}
+
+function proxima(){
+atual++;
+document.getElementById("explicacao").innerText="";
+
+if(atual<perguntas.length){
+mostrarPergunta();
+}else{
+mostrar("final");
+document.getElementById("finalNome").innerText=nome;
+document.getElementById("pontuacaoFinal").innerText=pontos+"/"+perguntas.length;
+}
+}
+
+function reiniciar(){
+mostrar("principal");
+}
+</script>
+
+</body>
+</html>
